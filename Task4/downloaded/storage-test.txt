@@ -1,0 +1,12 @@
+Savannah Informatics DevOps Assessment
+Task 4 - Cloud Storage
+
+Cloud provider: AWS
+Service: Amazon S3
+Region: us-east-1
+
+This file demonstrates successful upload and retrieval
+using the AWS Command Line Interface.
+
+Access control: Private
+Encryption: AES-256
