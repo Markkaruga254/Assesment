@@ -1,0 +1,58 @@
+groups:
+  - name: application-alerts
+    rules:
+      - alert: ApplicationHealthCheckFailed
+        expr: probe_success{job="application-health"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application health check failed"
+          description: "The deployed application health endpoint has failed for more than two minutes."
+
+      - alert: ApplicationResponseSlow
+        expr: probe_duration_seconds{job="application-health"} > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Application response is slow"
+          description: "The application health endpoint has taken more than two seconds for five minutes."
+
+  - name: infrastructure-alerts
+    rules:
+      - alert: NodeExporterUnavailable
+        expr: up{job="node-exporter"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "EC2 metrics are unavailable"
+          description: "Check the SSM tunnel and Node Exporter service."
+
+      - alert: HighCPUUsage
+        expr: 100 * (1 - avg by(instance) (rate(node_cpu_seconds_total{job="node-exporter",mode="idle"}[5m]))) > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "EC2 CPU usage is high"
+          description: "Average CPU usage has exceeded 85% for five minutes."
+
+      - alert: LowAvailableMemory
+        expr: node_memory_MemAvailable_bytes{job="node-exporter"} < 100 * 1024 * 1024
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "EC2 available memory is low"
+          description: "Available memory has fallen below 100 MiB for five minutes."
+
+      - alert: LowDiskSpace
+        expr: 100 * (node_filesystem_avail_bytes{job="node-exporter",mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{job="node-exporter",mountpoint="/",fstype!~"tmpfs|overlay"}) < 15
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "EC2 disk space is low"
+          description: "Root filesystem available space is below 15%."
