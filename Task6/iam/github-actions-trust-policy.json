@@ -10,7 +10,7 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:Markkaruga254/Assesment:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": "repo:Markkaruga254@146658736/Assesment@1489281295:ref:refs/heads/main"
         }
       }
     }
