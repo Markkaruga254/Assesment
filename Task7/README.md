@@ -226,3 +226,21 @@ The temporary test rule is not part of the final configuration. The six original
 - Grafana credentials and the Telegram bot token are stored locally and excluded from Git.
 - Monitoring data is stored in Docker named volumes.
 - The monitoring configuration and dashboard are maintained in the assessment repository.
+
+## 11. Screenshot Evidence
+
+The following screenshots provide visual evidence of the monitoring and alerting implementation.
+
+### Grafana SRE Dashboard
+
+![Grafana SRE dashboard](screenshots/dashboard.png)
+
+The dashboard displays application availability, application response time, and EC2 CPU utilization. The dashboard configuration also includes EC2 memory and root filesystem monitoring panels.
+
+### Telegram Alert Notifications
+
+![Telegram SRE alerts](screenshots/telegram-bot.png)
+
+The screenshot demonstrates Telegram delivery of firing and resolved notifications, including application health and Node Exporter availability alerts.
+
+These screenshots complement the configuration files and verification results documented above.
