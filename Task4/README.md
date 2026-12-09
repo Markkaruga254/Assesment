@@ -1,4 +1,4 @@
-cat > Task4/README.md <<'EOF'
+
 # Task 4 - Cloud Storage (AWS S3)
 
 ## Overview
@@ -57,4 +57,4 @@ The comparison succeeded and printed:
 ## Result
 
 The S3 upload, private-access configuration, encryption, and CLI retrieval were successfully verified.
-EOF
+
