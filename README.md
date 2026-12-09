@@ -48,7 +48,8 @@ I did not use a formal spec-driven development framework such as Spec Kit, OpenS
 
 ### 3. Give one example where an AI suggestion improved the work.
 
-For Task 7, I explored how to collect EC2 host metrics without exposing the Node Exporter port publicly. The resulting design kept Node Exporter bound to the instance's loopback interface and used AWS Systems Manager port forwarding to make the metrics available to Prometheus. This avoided adding a public inbound rule for the metrics endpoint.
+During Task 2, Docker builds were affected by connectivity problems on the Docker bridge network. An AI-assisted troubleshooting suggestion was to try building with host networking (`docker build --network=host ...`). I tested that workaround and it allowed the image build to complete in my environment. I kept the workaround specific to the build command rather than changing the application's runtime network configuration.
+
 
 ### 4. Give one example where AI output was wrong, incomplete or subtly unsafe, and explain how I caught it.
 
