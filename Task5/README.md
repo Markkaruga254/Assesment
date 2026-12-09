@@ -1,4 +1,4 @@
-cat > README.md <<'EOF'
+
 # Task 5 - Infrastructure as Code with Terraform
 
 ## Overview
