@@ -28,7 +28,7 @@ Each task directory contains its implementation and task-specific notes, includi
 
 ### 1. What did I use AI for across the tasks?
 
-I used ChatGPT as a technical assistant while working through the tasks. Its use varied by task:
+I used A.I tooling like claude and codex as  technical assistants while working through the tasks. Its use varied by task:
 
 - **Task 1:** Helped reason through the Flask application structure, database configuration, endpoints and test approach.
 - **Task 2:** Helped with the Dockerfile and Compose configuration, and troubleshooting container build and startup behaviour.
@@ -42,7 +42,7 @@ I used the tools and command output to verify the work rather than treating gene
 
 ### 2. Which tools and development workflow did I use?
 
-I used ChatGPT, the terminal, Git and GitHub, Python/pytest, Docker and Docker Compose, the AWS CLI, Terraform, GitHub Actions, Prometheus, Grafana, Blackbox Exporter and Alertmanager.
+I used custom A.I tooling and public ai tools like codex and claude, the terminal, Git and GitHub, Python/pytest, Docker and Docker Compose, the AWS CLI, Terraform, GitHub Actions, Prometheus, Grafana, Blackbox Exporter and Alertmanager.
 
 I did not use a formal spec-driven development framework such as Spec Kit, OpenSpec, BMAD, GSD or Superpowers. I worked iteratively: read the requirement, break it into implementation steps, inspect the existing files and environment, make a change, run the relevant validation, investigate failures, update the implementation or documentation, and commit the verified work.
 
