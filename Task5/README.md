@@ -1,4 +1,3 @@
-
 # Task 5 - Infrastructure as Code with Terraform
 
 ## Overview
@@ -48,3 +47,45 @@ aws login --region us-east-1
 eval "$(aws configure export-credentials --format env)"
 export AWS_DEFAULT_REGION=us-east-1
 export AWS_REGION=us-east-1
+```
+
+From the Task 5 directory, initialize Terraform, validate the configuration, review the proposed changes, and apply them:
+
+```bash
+terraform init
+terraform fmt -check
+terraform validate
+terraform plan
+terraform apply
+```
+
+Review the plan before applying it. Terraform created the seven expected resources, with no changes or destructions reported in the initial apply.
+
+## Verification
+
+After deployment, inspect the outputs and verify that the web server responds:
+
+```bash
+terraform output
+curl -I http://44.211.85.109
+```
+
+The HTTP request returned a successful response. I also connected to the instance over SSH using the restricted source IP rule and confirmed that Nginx was active. A subsequent Terraform plan reported no additional changes, confirming that the deployed infrastructure matched the configuration.
+
+## Challenges and decisions
+
+The main objective was to express the network and compute dependencies declaratively and keep remote access restricted. SSH was limited to the administrator's `/32` CIDR rather than opened to all addresses. I reviewed the Terraform plan before applying it and checked the resulting AWS resources and application response after deployment.
+
+## Cleanup
+
+When the infrastructure is no longer needed, it can be removed from this directory with:
+
+```bash
+terraform destroy
+```
+
+Review the destroy plan carefully before confirming. This removes the resources managed by this Terraform configuration.
+
+## AI assistance
+
+I used ChatGPT to help reason through the Terraform resource configuration, dependencies, security-group rules and deployment workflow. I checked the Terraform formatting and validation, reviewed the plan, applied the configuration, and verified the resulting instance and web server.
