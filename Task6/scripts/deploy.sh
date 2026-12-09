@@ -40,7 +40,7 @@ rollback() {
 
 echo "Preparing deployment: $RELEASE_ID"
 
-dnf install -y python3 python3-pip unzip curl
+dnf install -y python3 python3-pip unzip
 
 if ! id assessment-notes >/dev/null 2>&1; then
     useradd --system \
